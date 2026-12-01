@@ -7,17 +7,17 @@ export const useTenantsStore = defineStore('tenants', () => {
 
   const isLoading = ref(false);
 
-    // мок Данные
-    function fetchTenants() {
-      isLoading.value = true;
-      setTimeout(() => {
-        try {
-          tenants.value = dataTenants;
-        } finally {
-          isLoading.value = false;
-        }
-      }, 500);
-    }
+  // мок Данные
+  function fetchTenants() {
+    isLoading.value = true;
+    setTimeout(() => {
+      try {
+        tenants.value = dataTenants;
+      } finally {
+        isLoading.value = false;
+      }
+    }, 500);
+  }
 
   // Архивные арендаторы
   const activeTenants = computed(() => tenants.value.filter((t) => !t.archived));
@@ -61,6 +61,6 @@ export const useTenantsStore = defineStore('tenants', () => {
     getById,
     activeTenants,
     isLoading,
-    fetchTenants
+    fetchTenants,
   };
 });

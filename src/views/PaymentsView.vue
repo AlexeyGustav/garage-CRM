@@ -1,6 +1,5 @@
 <template>
   <div class="payments">
-
     <div class="payments-header">
       <h1 class="payments-title">Платежи</h1>
       <button class="btn btn--primary" type="button">+ Добавить</button>
@@ -8,9 +7,9 @@
 
     <!-- Фильтр по месяцу -->
     <div class="payments-filter">
-      <button class="payments-filter__btn payments-filter__btn--active" type="button">← </button>
+      <button class="payments-filter__btn payments-filter__btn--active" type="button">←</button>
       <span class="payments-filter__month">Ноябрь 2026</span>
-      <button class="payments-filter__btn" type="button"> →</button>
+      <button class="payments-filter__btn" type="button">→</button>
     </div>
 
     <!-- Сводка месяца -->
@@ -31,7 +30,6 @@
 
     <!-- Список платежей -->
     <div class="payments-list">
-
       <!-- Карточка платежа — оплачен -->
       <div class="payment-card payment-card--paid">
         <div class="payment-card__left">
@@ -55,9 +53,7 @@
           <span class="payment-card__status payment-card__status--pending">Ожидает</span>
         </div>
       </div>
-
     </div>
-
   </div>
 </template>
 
