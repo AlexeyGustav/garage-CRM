@@ -2,7 +2,6 @@
   <div class="payments">
     <div class="payments-header">
       <h1 class="payments-title">Платежи</h1>
-      <button class="btn btn--primary" type="button">+ Добавить</button>
     </div>
 
     <!-- Фильтр по месяцу -->
@@ -30,32 +29,57 @@
 
     <!-- Список платежей -->
     <div class="payments-list">
-      <!-- Карточка платежа — оплачен -->
-      <div class="payment-card payment-card--paid">
+      <div
+        v-for="payment in payments"
+        :key="payment.id"
+        class="payment-card"
+        :class="payment.paid ? 'payment-card--paid' : 'payment-card--pending'"
+      >
         <div class="payment-card__left">
-          <span class="payment-card__garage garage-number">Гараж № 3</span>
-          <span class="payment-card__tenant">Иванов Иван</span>
+          <span class="payment-card__garage garage-number">Гараж № {{ payment.garageNum }}</span>
+          <span class="payment-card__tenant">{{ payment.tenantName }}</span>
         </div>
         <div class="payment-card__right">
-          <span class="payment-card__amount payment-amount">5 000 ₽</span>
-          <span class="payment-card__status payment-card__status--paid">Оплачено</span>
-        </div>
-      </div>
-
-      <!-- Карточка платежа — ожидает -->
-      <div class="payment-card payment-card--pending">
-        <div class="payment-card__left">
-          <span class="payment-card__garage garage-number">Гараж № 7</span>
-          <span class="payment-card__tenant">Петров Сергей</span>
-        </div>
-        <div class="payment-card__right">
-          <span class="payment-card__amount payment-amount">8 000 ₽</span>
-          <span class="payment-card__status payment-card__status--pending">Ожидает</span>
+          <span class="payment-card__amount payment-amount"
+            >{{ formatPrice(payment.amount) }} ₽</span
+          >
+          <!-- Оплачено — бейдж; Ожидает — кнопка действия -->
+          <span v-if="payment.paid" class="payment-card__status payment-card__status--paid"
+            >Оплачено</span
+          >
+          <button
+            v-else
+            type="button"
+            class="payment-card__status payment-card__status--pending payment-card__pay"
+            @click="markPaid(payment.id)"
+          >
+            Ожидает
+          </button>
         </div>
       </div>
     </div>
   </div>
 </template>
+
+<script setup>
+// ВРЕМЕННО: локальные данные-заглушка. После создания stores/payments.js
+// список придёт из стора, markPaid — store.update(id, { paid: true })
+import { ref } from 'vue';
+import { formatPrice } from '@/utils/format.js';
+
+const payments = ref([
+  { id: '1', garageNum: 3, tenantName: 'Иванов Иван', amount: 5000, paid: true },
+  { id: '2', garageNum: 7, tenantName: 'Петров Сергей', amount: 8000, paid: false },
+]);
+
+// Отметить начисление оплаченным
+function markPaid(id) {
+  const payment = payments.value.find((p) => p.id === id);
+  if (payment) {
+    payment.paid = true;
+  }
+}
+</script>
 
 <style scoped>
 .payments {
@@ -211,18 +235,17 @@
   color: #e65100;
 }
 
-/* Кнопки */
-.btn {
-  padding: 10px 18px;
+/* «Ожидает» — это кнопка действия */
+.payment-card__pay {
   border: none;
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: 600;
   cursor: pointer;
   font-family: inherit;
+  transition:
+    background 0.15s,
+    color 0.15s;
 }
 
-.btn--primary {
+.payment-card__pay:hover {
   background: #2d6a4f;
   color: #fff;
 }
