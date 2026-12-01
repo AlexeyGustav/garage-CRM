@@ -3,6 +3,7 @@ const dataTenants = [
     id: '1',
     name: 'Иванов Иван Иванович',
     telephone: '+7 (999) 123-45-67',
+    extraPhone: '+7 (000) 123-45-68',
     garageId: '1',
     data: '2026-10-01',
     rentAmount: 15000,

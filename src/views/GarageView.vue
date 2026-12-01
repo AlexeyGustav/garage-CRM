@@ -47,11 +47,11 @@
             :class="[
               'garage-card__status',
               isGarageOccupied(garage.id)
-                ? 'garage-card__status--occupied'
-                : 'garage-card__status--free',
+                ? 'garage-card__status--free'
+                : 'garage-card__status--occupied',
             ]"
           >
-            {{ isGarageOccupied(garage.id) ? 'Занят' : 'Свободен' }}
+            {{ isGarageOccupied(garage.id) ? 'В работе' : 'Свободен' }}
           </span>
         </div>
         <router-link class="garage-card__link" :to="{ name: 'garage', params: { id: garage.id } }">
@@ -65,11 +65,14 @@
 <script setup>
 import { onMounted, ref } from 'vue';
 import { useGaragesStore } from '../stores/garages.js';
-import { useTenantsStore } from '../stores/tenants.js';
 import Loader from '@/components/Loader.vue';
 
 const storeGarages = useGaragesStore();
-const storeTenants = useTenantsStore();
+
+// Статус занят или свободен — вычисляется из списка арендаторов
+function isGarageOccupied(garageId) {
+  return storeGarages.isGarageOccupied(garageId);
+}
 const showForm = ref(false);
 
 onMounted(() => {
@@ -92,11 +95,6 @@ function handleAdd() {
     num: '',
   };
   showForm.value = false;
-}
-
-// Статус занят или свободен
-function isGarageOccupied(garageId) {
-  return storeTenants.tenants.some((tenant) => tenant.garageId === garageId);
 }
 </script>
 

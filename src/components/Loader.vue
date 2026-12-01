@@ -9,7 +9,7 @@
 
 <script setup>
 // Props с дефолтом
-const props = defineProps({
+defineProps({
   size: { type: Number, default: 48 },
 });
 </script>

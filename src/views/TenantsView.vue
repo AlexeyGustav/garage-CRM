@@ -40,7 +40,7 @@
       />
       <select v-model="tenantsForm.garageId" class="tenants-form__input tenants-form__select">
         <option value="" disabled selected>Выберите гараж</option>
-        <option v-for="garage in storeGarages.garages" :key="garage.id" :value="garage.id">
+        <option v-for="garage in storeGarages.availableGarages" :key="garage.id" :value="garage.id">
           Гараж № {{ garage.num }} — {{ garage.address }}
         </option>
       </select>
@@ -162,6 +162,7 @@ const storeGarages = useGaragesStore();
 
 onMounted(() => {
   storeTenants.fetchTenants();
+  storeGarages.fetchGarages();
 });
 
 const openTenantsForm = ref(false);
@@ -190,7 +191,6 @@ function add() {
     deposit: '',
     archived: false,
   };
-
   openTenantsForm.value = false;
 }
 

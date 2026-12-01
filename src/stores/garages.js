@@ -22,20 +22,17 @@ export const useGaragesStore = defineStore('garages', () => {
 
   // Всего гаражей
   const total = computed(() => garages.value.length);
-  // Занятых
-  const occupied = computed(() => garages.value.filter((g) => g.status === 'occupied').length);
-  // Свободных
-  const free = computed(() => garages.value.filter((g) => g.status === 'free'));
+  // Свободные гаражи — для селекта формы арендатора
+  const availableGarages = computed(() => garages.value.filter((g) => !isGarageOccupied(g.id)));
   // Проверка свободен ли гараж
   function isGarageOccupied(garageId) {
-    return tenantsStore.tenants.some((t) => t.garageId === garageId);
+    return tenantsStore.activeTenants.some((t) => t.garageId === garageId);
   }
 
   // Добавление гаража
   function add(garage) {
     garages.value.push({
       id: Date.now().toString(),
-      status: 'free',
       ...garage,
     });
   }
@@ -61,14 +58,13 @@ export const useGaragesStore = defineStore('garages', () => {
   return {
     garages,
     total,
-    occupied,
-    free,
+    availableGarages,
     add,
     update,
     remove,
     getById,
     isGarageOccupied,
     isLoading,
-    fetchGarages
+    fetchGarages,
   };
 });

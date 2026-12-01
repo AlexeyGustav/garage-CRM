@@ -6,7 +6,7 @@ const dataGarages = [
     area_m2: 18,
     purchase_price: 450000,
     rent_amount: 15000,
-    status: 'free',
+    status: 'Свободен',
   },
   {
     id: '2',
@@ -15,7 +15,7 @@ const dataGarages = [
     area_m2: 22,
     purchase_price: 520000,
     rent_amount: 12000,
-    status: 'free',
+    status: 'Свободен',
   },
 ];
 

@@ -1,0 +1,4 @@
+{
+  "*.{js,vue}": ["oxlint --fix", "eslint --fix --cache", "prettier --write"],
+  "*.css": ["prettier --write"]
+}
