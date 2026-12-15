@@ -2,12 +2,14 @@
   <div class="payments">
     <div class="payments-header">
       <h1 class="payments-title">Платежи</h1>
+
+      <button class="btn btn--primary" type="button">Сформировать за месяц</button>
     </div>
 
     <!-- Фильтр по месяцу -->
     <div class="payments-filter">
-      <button class="payments-filter__btn payments-filter__btn--active" type="button">←</button>
-      <span class="payments-filter__month">Ноябрь 2026</span>
+      <button class="payments-filter__btn" type="button">←</button>
+      <span class="payments-filter__month">{{ period }}</span>
       <button class="payments-filter__btn" type="button">→</button>
     </div>
 
@@ -15,25 +17,25 @@
     <div class="payments-summary">
       <div class="payments-summary__card">
         <p class="payments-summary__label">Получено</p>
-        <p class="payments-summary__value payment-amount">45 000 ₽</p>
+        <p class="payments-summary__value payment-amount">{{ formatPrice(totalPaid) }} ₽</p>
       </div>
       <div class="payments-summary__card">
         <p class="payments-summary__label">Ожидается</p>
-        <p class="payments-summary__value payment-amount">15 000 ₽</p>
+        <p class="payments-summary__value payment-amount">{{ formatPrice(totalPending) }} ₽</p>
       </div>
       <div class="payments-summary__card">
-        <p class="payments-summary__label">Всего гаражей</p>
-        <p class="payments-summary__value garage-number">4</p>
+        <p class="payments-summary__label">Начислений</p>
+        <p class="payments-summary__value garage-number">{{ paymentsStore.payments.length }}</p>
       </div>
     </div>
 
     <!-- Список платежей -->
     <div class="payments-list">
       <div
-        v-for="payment in payments"
+        v-for="payment in paymentsStore.templates"
         :key="payment.id"
         class="payment-card"
-        :class="payment.paid ? 'payment-card--paid' : 'payment-card--pending'"
+        :class="payment.status === 'paid' ? 'payment-card--paid' : 'payment-card--pending'"
       >
         <div class="payment-card__left">
           <span class="payment-card__garage garage-number">Гараж № {{ payment.garageNum }}</span>
@@ -44,41 +46,57 @@
             >{{ formatPrice(payment.amount) }} ₽</span
           >
           <!-- Оплачено — бейдж; Ожидает — кнопка действия -->
-          <span v-if="payment.paid" class="payment-card__status payment-card__status--paid"
+          <span
+            v-if="payment.status === 'paid'"
+            class="payment-card__status payment-card__status--paid"
             >Оплачено</span
           >
           <button
             v-else
             type="button"
             class="payment-card__status payment-card__status--pending payment-card__pay"
-            @click="markPaid(payment.id)"
           >
             Ожидает
           </button>
         </div>
+      </div>
+
+      <!-- Пустое состояние: за выбранный месяц платежей нет -->
+      <div v-if="paymentsStore.payments.length === 0" class="payments-empty">
+        <p class="payments-empty__text">За этот месяц платежей нет</p>
+        <p class="payments-empty__hint">Нажмите «Сформировать за месяц», чтобы создать их</p>
       </div>
     </div>
   </div>
 </template>
 
 <script setup>
-// ВРЕМЕННО: локальные данные-заглушка. После создания stores/payments.js
-// список придёт из стора, markPaid — store.update(id, { paid: true })
-import { ref } from 'vue';
+import { usePaymentsStore } from '@/stores/payments.js';
+import { computed, onMounted } from 'vue';
 import { formatPrice } from '@/utils/format.js';
 
-const payments = ref([
-  { id: '1', garageNum: 3, tenantName: 'Иванов Иван', amount: 5000, paid: true },
-  { id: '2', garageNum: 7, tenantName: 'Петров Сергей', amount: 8000, paid: false },
-]);
+const paymentsStore = usePaymentsStore();
 
-// Отметить начисление оплаченным
-function markPaid(id) {
-  const payment = payments.value.find((p) => p.id === id);
-  if (payment) {
-    payment.paid = true;
-  }
-}
+onMounted(() => {
+  paymentsStore.fetchPayments();
+});
+
+// Получено
+const totalPaid = computed(() =>
+  paymentsStore.payments.filter((p) => p.status === 'paid').reduce((sum, p) => sum + p.amount, 0),
+);
+
+// Ожидается
+const totalPending = computed(() =>
+  paymentsStore.payments
+    .filter((p) => p.status === 'pending')
+    .reduce((sum, p) => sum + p.amount, 0),
+);
+
+// const period = computed();
+
+// TODO: generateForPeriod — кнопка «Сформировать за месяц»
+// TODO: обработчики стрелок ← → — менять period и перезапрашивать/фильтровать платежи
 </script>
 
 <style scoped>
@@ -248,5 +266,26 @@ function markPaid(id) {
 .payment-card__pay:hover {
   background: #2d6a4f;
   color: #fff;
+}
+
+/* Пустое состояние */
+.payments-empty {
+  padding: 32px 16px;
+  text-align: center;
+  background: #f9f9f7;
+  border: 1px dashed #e0e0e0;
+  border-radius: 12px;
+}
+
+.payments-empty__text {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.payments-empty__hint {
+  margin: 0;
+  font-size: 13px;
+  color: #888;
 }
 </style>
