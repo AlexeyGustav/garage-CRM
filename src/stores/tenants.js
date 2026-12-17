@@ -10,13 +10,11 @@ export const useTenantsStore = defineStore('tenants', () => {
   // мок Данные
   function fetchTenants() {
     isLoading.value = true;
-    setTimeout(() => {
-      try {
-        tenants.value = dataTenants;
-      } finally {
-        isLoading.value = false;
-      }
-    }, 500);
+    try {
+      tenants.value = dataTenants;
+    } finally {
+      isLoading.value = false;
+    }
   }
 
   // Архивные арендаторы

@@ -268,19 +268,52 @@ function archiveTenant(id, isArchived) {
   justify-content: space-between;
 }
 
-@media screen and (max-width: 440px) {
+@media screen and (max-width: 460px) {
   .tenants-header {
-    flex-wrap: wrap;
-    gap: 20px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
   }
+
   .tenants-title {
     order: 1;
   }
-  .tenants-header a {
-    order: 3;
-  }
+
   .tenants-header .btn {
     order: 2;
+    width: 100%;
+  }
+
+  .tenants-header a {
+    order: 3;
+    align-self: flex-start;
+  }
+
+  .tenant-card__details {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .tenant-card__phones {
+    align-items: flex-start;
+  }
+
+  .tenant-card__money {
+    align-items: flex-start;
+  }
+
+  .tenant-card__bottom {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .tenant-card__actions {
+    margin-left: 0;
+  }
+
+  .tenants-form__actions .btn {
+    flex: 1;
   }
 }
 
@@ -291,7 +324,7 @@ function archiveTenant(id, isArchived) {
 }
 
 .tenants-empty {
-  color: #888;
+  color: var(--text-muted);
   text-align: center;
   padding: 40px 0;
   cursor: default;
@@ -302,36 +335,36 @@ function archiveTenant(id, isArchived) {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  background: #f9f9f7;
-  border: 1px solid #e0e0e0;
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
   border-radius: 12px;
   padding: 16px;
 }
 
 .tenants-form__input {
   padding: 10px 12px;
-  border: 1px solid #ddd;
+  border: 1px solid var(--border-input);
   border-radius: 8px;
   font-size: 14px;
   font-family: inherit;
   outline: none;
-  background: #fff;
+  background: var(--surface);
   transition: border-color 0.15s;
 }
 
 .tenants-form__input:focus {
-  border-color: #2d6a4f;
+  border-color: var(--primary);
 }
 
 .tenants-form__select {
   cursor: pointer;
-  background-color: #fff;
-  color: #222;
+  background-color: var(--surface);
+  color: var(--text);
 }
 
 .tenants-form__select:invalid,
 .tenants-form__select option[value=''] {
-  color: #888;
+  color: var(--text-muted);
 }
 
 .tenants-form__actions {
@@ -348,20 +381,20 @@ function archiveTenant(id, isArchived) {
 
 /* Карточка арендатора */
 .tenant-card {
-  border: 1px solid #e0e0e0;
+  border: 1px solid var(--border);
   border-radius: 12px;
   padding: 16px;
   display: flex;
   flex-direction: column;
   gap: 15px;
-  background: #fff;
+  background: var(--surface);
   transition:
     box-shadow 0.15s,
     border-color 0.15s;
 }
 
 .tenant-card:hover {
-  border-color: #cfcfcf;
+  border-color: var(--border-strong);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
 
@@ -375,15 +408,18 @@ function archiveTenant(id, isArchived) {
 .tenant-card__name {
   font-size: 16px;
   font-weight: 600;
-  color: #222;
+  color: var(--text);
+  min-width: 0;
 }
 
 .tenant-card__garage {
   font-size: 13px;
-  background: #f0f4f1;
-  color: #2d6a4f;
+  background: var(--primary-soft);
+  color: var(--primary-soft-text);
   padding: 3px 8px;
   border-radius: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .tenant-card__details {
@@ -392,7 +428,7 @@ function archiveTenant(id, isArchived) {
   align-items: center;
   gap: 8px;
   font-size: 13px;
-  color: #555;
+  color: var(--text-secondary);
 }
 
 .tenant-card__bottom {
@@ -400,12 +436,12 @@ function archiveTenant(id, isArchived) {
   justify-content: space-between;
   align-items: center;
   padding-top: 6px;
-  border-top: 1px dashed #eee;
+  border-top: 1px dashed var(--border);
 }
 
 .tenant-card__date {
   font-size: 12px;
-  color: #888;
+  color: var(--text-muted);
 }
 
 /* Действия в карточке (архив + удаление) */
@@ -421,7 +457,7 @@ function archiveTenant(id, isArchived) {
   border: none;
   padding: 0;
   font-size: 12px;
-  color: #888;
+  color: var(--text-muted);
   cursor: pointer;
   font-family: inherit;
   font-weight: 500;
@@ -429,7 +465,7 @@ function archiveTenant(id, isArchived) {
 }
 
 .tenant-card__archive:hover {
-  color: #2d6a4f;
+  color: var(--primary);
   text-decoration: underline;
 }
 
@@ -438,8 +474,8 @@ function archiveTenant(id, isArchived) {
   font-weight: 600;
   padding: 3px 10px;
   border-radius: 20px;
-  background: #eee;
-  color: #888;
+  background: var(--border);
+  color: var(--text-muted);
   cursor: default;
 }
 
@@ -448,7 +484,7 @@ function archiveTenant(id, isArchived) {
   border: none;
   padding: 0;
   font-size: 12px;
-  color: #e53935;
+  color: var(--danger);
   cursor: pointer;
   font-family: inherit;
   font-weight: 500;
@@ -462,7 +498,7 @@ function archiveTenant(id, isArchived) {
 
 .tenant-card--archived {
   opacity: 0.55;
-  background: #f5f5f3;
+  background: var(--surface-muted);
 }
 
 .tenant-card--archived:hover {
@@ -486,14 +522,14 @@ function archiveTenant(id, isArchived) {
 }
 
 .btn--primary {
-  background: #2d6a4f;
+  background: var(--primary-btn);
   color: #fff;
 }
 
 .btn--ghost {
   background: transparent;
-  border: 1px solid #ccc;
-  color: #333;
+  border: 1px solid var(--border-input);
+  color: var(--text);
 }
 
 .tenant-card__phones {
@@ -504,8 +540,13 @@ function archiveTenant(id, isArchived) {
   align-items: center;
 }
 
+.tenant-card__phone,
 .tenant-card__phone--extra {
-  color: #777;
+  white-space: nowrap;
+}
+
+.tenant-card__phone--extra {
+  color: var(--text-secondary);
 }
 
 /* Финансы в карточке */
@@ -519,11 +560,15 @@ function archiveTenant(id, isArchived) {
 .tenant-card__rent {
   font-size: 14px;
   font-weight: 500;
-  color: #222;
+  color: var(--text);
 }
 
 .tenant-card__deposit {
   font-size: 12px;
-  color: #e65100;
+  color: var(--warn-text);
+}
+.tenants-form__select option {
+  background: var(--surface);
+  color: var(--text);
 }
 </style>

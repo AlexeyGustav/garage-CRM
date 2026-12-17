@@ -1,0 +1,58 @@
+// Мок-данные для stores/electricity.js
+// Одна запись = снятие показаний счётчика гаража (дата произвольная).
+// prevReading — предыдущее снятие этого же гаража, rate вводится вручную при каждом снятии.
+
+export const mockReadings = [
+  {
+    id: '1',
+    garageId: '1',
+    date: '2026-11-03',
+    prevReading: 1200,
+    newReading: 1268,
+    kwhUsed: 68,
+    rate: 5.5,
+    amount: 374,
+    paidBy: 'tenant',
+    status: 'paid',
+    paidAt: '2026-11-05',
+  },
+  {
+    id: '2',
+    garageId: '2',
+    date: '2026-11-10',
+    prevReading: 800,
+    newReading: 845,
+    kwhUsed: 45,
+    rate: 5.5,
+    amount: 247.5,
+    paidBy: 'owner',
+    status: 'paid',
+    paidAt: '2026-11-12',
+  },
+  {
+    id: '3',
+    garageId: '1',
+    date: '2026-12-05',
+    prevReading: 1268,
+    newReading: 1310,
+    kwhUsed: 42,
+    rate: 5.8,
+    amount: 243.6,
+    paidBy: 'tenant',
+    status: 'pending',
+    paidAt: null,
+  },
+  {
+    id: '4',
+    garageId: '2',
+    date: '2026-12-08',
+    prevReading: 845,
+    newReading: 880,
+    kwhUsed: 35,
+    rate: 5.8,
+    amount: 203,
+    paidBy: 'owner',
+    status: 'pending',
+    paidAt: null,
+  },
+];

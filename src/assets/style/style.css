@@ -1,35 +1,128 @@
+:root {
+  color-scheme: light;
+
+  --bg: #f8f9fa;
+  --surface: #ffffff;
+  --surface-muted: #f4f6f8;
+  --border: #e0e0e0;
+  --border-strong: #cfcfcf;
+  --border-input: #d9dde3;
+  --text: #222222;
+  --text-secondary: #555555;
+  --text-muted: #888888;
+  --text-faint: #aaaaaa;
+
+  --primary: #2d6a4f;
+  --primary-btn: #2d6a4f;
+  --primary-soft: #d8f3dc;
+  --primary-soft-text: #2d6a4f;
+
+  --warn-soft: #fff3e0;
+  --warn-text: #e65100;
+  --danger: #e53935;
+
+  --tenant-soft: #eef4ff;
+  --tenant-text: #2b5d9a;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #121417;
+  --surface: #1c1f24;
+  --surface-muted: #171a1e;
+  --border: #2c313a;
+  --border-strong: #3a404a;
+  --border-input: #3a404a;
+  --text: #e6e8eb;
+  --text-secondary: #b3b9c2;
+  --text-muted: #8b929c;
+  --text-faint: #6e7681;
+
+  --primary: #6bbf94;
+  --primary-btn: #357a58;
+  --primary-soft: rgba(107, 191, 148, 0.16);
+  --primary-soft-text: #8dd8b1;
+
+  --warn-soft: rgba(230, 111, 45, 0.16);
+  --warn-text: #ff9c5c;
+  --danger: #ff6b6b;
+
+  --tenant-soft: rgba(91, 141, 210, 0.16);
+  --tenant-text: #8fb8f0;
+}
+
 *,
 *::before,
 *::after {
   box-sizing: inherit;
 }
 
+html {
+  /* резервируем место под скроллбар — контент не прыгает по горизонтали при смене высоты */
+  scrollbar-gutter: stable;
+}
+
 body {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
 }
 
 nav {
   display: flex;
+  align-items: center;
   gap: 16px;
   padding: 16px;
-  border-bottom: 1px solid #ccc;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
   overflow: auto;
 }
 
 nav a {
   text-decoration: none;
-  color: #333;
+  color: var(--text-secondary);
+  /* одинаковый вес у всех ссылок: активная не меняет ширину и nav не дёргается */
+  font-weight: 600;
+  white-space: nowrap;
 }
 
 nav a.router-link-active {
-  color: #2d6a4f;
+  color: var(--primary);
+}
+
+.theme-toggle {
+  margin-left: auto;
+  background: var(--surface-muted);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-family: inherit;
+  font-size: 13px;
   font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background 0.15s,
+    color 0.15s,
+    border-color 0.15s;
+}
+
+.theme-toggle:hover {
+  background: var(--primary-soft);
+  color: var(--primary-soft-text);
+  border-color: var(--primary);
 }
 
 .garage-detail__card {
-  border: 1px solid #e0e0e0;
+  border: 1px solid var(--border);
   border-radius: 10px;
   padding: 14px 16px;
   display: flex;
@@ -40,7 +133,7 @@ nav a.router-link-active {
 .garage-detail__label {
   margin: 0;
   font-size: 12px;
-  color: #888;
+  color: var(--text-muted);
 }
 
 .garage-detail__actions {
@@ -55,17 +148,19 @@ nav a.router-link-active {
   font-size: 15px;
   font-weight: 600;
   cursor: pointer;
+  font-family: inherit;
+  color: var(--text);
 }
 
 .btn--primary {
-  background: #2d6a4f;
+  background: var(--primary-btn);
   color: #fff;
 }
 
 .btn--danger {
-  background: #fff;
-  border: 1px solid #e53935;
-  color: #e53935;
+  background: var(--surface);
+  border: 1px solid var(--danger);
+  color: var(--danger);
 }
 
 .back-btn {
@@ -74,7 +169,7 @@ nav a.router-link-active {
   border: none;
   cursor: pointer;
   font-size: 14px;
-  color: #2d6a4f;
+  color: var(--primary);
   padding: 0;
 }
 
@@ -83,7 +178,7 @@ nav a.router-link-active {
   display: flex;
   flex-direction: column;
   position: absolute;
-  background-color: #fff;
+  background-color: var(--surface);
   margin: auto;
   top: 80px;
   left: 0;

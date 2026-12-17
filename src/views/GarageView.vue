@@ -41,8 +41,8 @@
     <!-- Список -->
     <div v-else class="garages-list">
       <div v-for="garage in storeGarages.garages" :key="garage.id" class="garage-card">
-        <div class="garage-card__top">
-          <span class="garage-number garage-card__address">{{ garage.address }}</span>
+        <span class="garage-number garage-card__address">{{ garage.address }}</span>
+        <div class="garage-card__side">
           <span
             :class="[
               'garage-card__status',
@@ -53,10 +53,21 @@
           >
             {{ isGarageOccupied(garage.id) ? 'В работе' : 'Свободен' }}
           </span>
+          <div class="garage-card__actions">
+            <router-link
+              class="garage-card__action"
+              :to="{ name: 'garage', params: { id: garage.id }, query: { edit: 1 } }"
+            >
+              Редактировать
+            </router-link>
+            <router-link
+              class="garage-card__action"
+              :to="{ name: 'garage', params: { id: garage.id }, query: { tab: 'meter' } }"
+            >
+              Счётчик
+            </router-link>
+          </div>
         </div>
-        <router-link class="garage-card__link" :to="{ name: 'garage', params: { id: garage.id } }">
-          Открыть →
-        </router-link>
       </div>
     </div>
   </div>
@@ -120,7 +131,7 @@ function handleAdd() {
 }
 
 .garages-empty {
-  color: #888;
+  color: var(--text-muted);
   text-align: center;
   padding: 40px 0;
 }
@@ -130,15 +141,15 @@ function handleAdd() {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  background: #f9f9f7;
-  border: 1px solid #e0e0e0;
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
   border-radius: 12px;
   padding: 16px;
 }
 
 .garages-form__input {
   padding: 10px 12px;
-  border: 1px solid #ddd;
+  border: 1px solid var(--border-input);
   border-radius: 8px;
   font-size: 14px;
   font-family: inherit;
@@ -146,7 +157,7 @@ function handleAdd() {
 }
 
 .garages-form__input:focus {
-  border-color: #2d6a4f;
+  border-color: var(--primary);
 }
 
 .garages-form__actions {
@@ -163,23 +174,28 @@ function handleAdd() {
 
 /* Карточка */
 .garage-card {
-  border: 1px solid #e0e0e0;
+  border: 1px solid var(--border);
   border-radius: 12px;
   padding: 16px;
   display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.garage-card__top {
-  display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
+  gap: 12px;
 }
 
 .garage-card__address {
   font-size: 15px;
   font-weight: 600;
+  min-width: 0;
+}
+
+/* Статус и «Открыть» — правой колонкой, прижаты к верху */
+.garage-card__side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  flex-shrink: 0;
 }
 
 .garage-card__status {
@@ -187,16 +203,19 @@ function handleAdd() {
   font-weight: 600;
   padding: 3px 10px;
   border-radius: 20px;
+  /* статус не переносится по строкам и не сжимается */
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .garage-card__status--free {
-  background: #d8f3dc;
-  color: #2d6a4f;
+  background: var(--primary-soft);
+  color: var(--primary-soft-text);
 }
 
 .garage-card__status--occupied {
-  background: #fff3e0;
-  color: #e65100;
+  background: var(--warn-soft);
+  color: var(--warn-text);
 }
 
 .garage-card__bottom {
@@ -207,19 +226,40 @@ function handleAdd() {
 
 .garage-card__area {
   font-size: 13px;
-  color: #888;
+  color: var(--text-muted);
 }
 
 .garage-card__rent {
   font-size: 15px;
 }
 
-.garage-card__link {
-  align-self: flex-end;
+.garage-card__actions {
+  display: flex;
+  gap: 12px;
+}
+
+.garage-card__action {
   font-size: 13px;
-  color: #2d6a4f;
+  color: var(--primary);
   font-weight: 600;
   text-decoration: none;
+  white-space: nowrap;
+}
+
+.garage-card__action:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 460px) {
+  .garages-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .garages-header .btn {
+    width: 100%;
+  }
 }
 
 /* Кнопки */
@@ -234,13 +274,13 @@ function handleAdd() {
 }
 
 .btn--primary {
-  background: #2d6a4f;
+  background: var(--primary-btn);
   color: #fff;
 }
 
 .btn--ghost {
   background: transparent;
-  border: 1px solid #ccc;
-  color: #333;
+  border: 1px solid var(--border-input);
+  color: var(--text);
 }
 </style>
